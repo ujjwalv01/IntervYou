@@ -55,6 +55,10 @@ export default function SignupPage() {
           {loading && <span className="spinner size-4" />} Get started
         </button>
       </form>
+      <p className="mt-4 text-center text-xs text-ink-3">
+        By continuing, you agree to our <Link href="/terms" className="underline hover:text-ink">Terms</Link> and{' '}
+        <Link href="/privacy" className="underline hover:text-ink">Privacy Policy</Link>.
+      </p>
       <p className="mt-6 text-center text-sm text-ink-2">
         Already have an account? <Link href="/login" className="font-medium text-sky-deep hover:underline">Log in</Link>
       </p>

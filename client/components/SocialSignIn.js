@@ -20,16 +20,29 @@ const PROVIDERS = {
       </svg>
     ),
   },
+  x: {
+    label: 'X',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
+        <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" />
+      </svg>
+    ),
+  },
 };
 
-// "Continue with Google / GitHub" buttons — rendered instantly, no request needed.
+// "Continue with Google / GitHub / X" — one compact row, rendered instantly (no request needed).
 export default function SocialSignIn({ remember }) {
   return (
     <div className="mb-6">
-      <div className="grid gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {Object.entries(PROVIDERS).map(([name, { label, icon }]) => (
-          <a key={name} href={`${API_URL}/api/auth/${name}${remember ? '?remember=1' : ''}`} className="btn card py-3 text-ink hover:border-ink/20">
-            {icon} Continue with {label}
+          <a
+            key={name}
+            href={`${API_URL}/api/auth/${name}${remember ? '?remember=1' : ''}`}
+            aria-label={`Continue with ${label}`}
+            className="btn card px-2! py-3 text-ink hover:border-ink/20"
+          >
+            {icon} {label}
           </a>
         ))}
       </div>

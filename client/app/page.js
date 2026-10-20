@@ -294,7 +294,11 @@ export default function LandingPage() {
 
       <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-ink-3 sm:px-6">
         <Logo className="text-ink" />
-        <span>© {new Date().getFullYear()} IntervYou</span>
+        <div className="flex items-center gap-5">
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <span>© {new Date().getFullYear()} IntervYou</span>
+        </div>
       </footer>
     </div>
   );
