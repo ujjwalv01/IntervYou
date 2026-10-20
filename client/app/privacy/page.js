@@ -1,6 +1,6 @@
 import LegalPage, { CONTACT_URL } from '@/components/LegalPage';
 
-export const metadata = { title: 'Privacy Policy — IntervYou' };
+export const metadata = { title: 'Privacy Policy - IntervYou' };
 
 export default function PrivacyPage() {
   return (

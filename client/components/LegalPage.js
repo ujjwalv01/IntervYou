@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 
 export const UPDATED = 'October 20, 2026';
-export const CONTACT_URL = 'https://github.com/ujjwalv01/IntervU/issues';
+export const CONTACT_URL = 'https://github.com/ujjwalv01/IntervYou/issues';
 
 // Shared shell for /privacy and /terms: plain readable text, no login needed.
 export default function LegalPage({ title, children }) {
