@@ -3,7 +3,7 @@ const db = require('../db');
 const { requireAuth } = require('../middleware/requireAuth');
 const { buildAssistantConfig } = require('../services/buildAssistant');
 const { generateFeedback } = require('../services/generateFeedback');
-const { cleanTranscript, fetchVapiTranscript } = require('../services/transcript');
+const { cleanTranscript, fetchVapiTranscript, normalizeTranscript } = require('../services/transcript');
 const { buildContext } = require('../services/extractProfile');
 
 const VALID_TYPES = ['behavioral', 'technical', 'system_design', 'hr_culture_fit'];
@@ -118,6 +118,7 @@ router.post('/:id/end', async (req, res) => {
 
   let transcript = session.status === 'completed' ? cleanTranscript(session.transcript) : cleanTranscript(req.body.transcript);
   if (!transcript.length && session.vapi_call_id) transcript = await fetchVapiTranscript(session.vapi_call_id);
+  transcript = await normalizeTranscript(transcript);
 
   await db.query(
     `UPDATE interview_sessions SET transcript = $1, status = 'completed', ended_at = COALESCE(ended_at, now()) WHERE id = $2`,
